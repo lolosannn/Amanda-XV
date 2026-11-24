@@ -1,6 +1,8 @@
 // Invitación general (un solo link para todos los invitados).
 (function () {
   const C = EVENT_CONFIG;
+  const clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+  const ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
 
   function bindTexts() {
     const values = Object.assign({}, C, { initial: C.celebrantName.charAt(0) });
@@ -11,14 +13,21 @@
     document.title = C.eventTitle + " · " + C.celebrantName;
   }
 
-  function setupPhoto() {
-    if (!C.photoSrc) return;
-    const img = document.getElementById("photo");
-    img.onload = function () {
-      img.hidden = false;
-      document.getElementById("photo-fallback").hidden = true;
-    };
-    img.src = C.photoSrc;
+  // Carga cada foto/GIF desde images/. Si el archivo todavía no existe,
+  // muestra un recuadro con el nombre del archivo que hay que subir.
+  function setupImages() {
+    document.querySelectorAll("img.photo[data-src]").forEach(function (img) {
+      img.addEventListener("error", function () {
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.innerHTML = "<strong></strong><span></span>";
+        ph.firstChild.textContent = img.dataset.label || "Foto";
+        ph.lastChild.textContent = img.dataset.src;
+        img.replaceWith(ph);
+      }, { once: true });
+      if (!img.closest(".intro")) img.loading = "lazy";
+      img.src = img.dataset.src;
+    });
   }
 
   function setupLinks() {
@@ -31,7 +40,6 @@
     if (C.rsvpFormUrl) rsvp.href = C.rsvpFormUrl;
     else rsvp.addEventListener("click", function (e) { e.preventDefault(); toast("El formulario estará disponible pronto"); });
 
-    // Google Calendar
     const fmt = function (iso) {
       return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     };
@@ -82,9 +90,7 @@
     document.getElementById("cd-seconds").textContent = pad(Math.floor((diff % 6e4) / 1e3));
   }
 
-  function makeStars(id, count) {
-    const box = document.getElementById(id);
-    if (!box) return;
+  function makeStars(box, count) {
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       const size = 1 + Math.random() * 2.5;
@@ -117,23 +123,100 @@
     }
   }
 
-  function setupCover() {
-    const cover = document.getElementById("cover");
-    const btn = document.getElementById("open-btn");
-    let opened = false;
-    btn.addEventListener("click", function () {
-      if (opened) return;
-      opened = true;
-      cover.classList.add("opening");
-      document.body.classList.remove("is-locked");
-      window.scrollTo(0, 0);
-      sparkles(28);
-      setTimeout(function () { cover.classList.add("gone"); }, 1400);
+  // ===== Intro con scroll =====
+  // 0.00–0.30: la foto pasa de pantalla completa a un recuadro y aparece
+  //            el texto que corre por detrás.
+  // 0.30–0.75: se dibuja "Mis XV" en cursiva sobre la foto.
+  // 0.72–0.85: se rellena la letra y caen destellos.
+  function setupIntro() {
+    const intro = document.getElementById("intro");
+    const photo = document.getElementById("intro-photo");
+    const caption = document.getElementById("intro-caption");
+    const marquee = document.getElementById("intro-marquee");
+    const mq1 = document.getElementById("mq-1");
+    const mq2 = document.getElementById("mq-2");
+    const path = document.getElementById("sign-path");
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len + " " + len;
+    let sparkled = false;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const total = intro.offsetHeight - vh;
+      const p = clamp(-intro.getBoundingClientRect().top / total);
+      if (p >= 1 && update.done) return;
+      update.done = p >= 1;
+
+      const a = ease(clamp(p / 0.3));
+      const cw = Math.min(vw * 0.74, 440);
+      const ch = Math.min(cw * 1.3, vh * 0.6);
+      const t = ((vh - ch) / 2) * a;
+      const l = ((vw - cw) / 2) * a;
+      const clip = "inset(" + t + "px " + l + "px " + t + "px " + l + "px round " + 18 * a + "px)";
+      photo.style.clipPath = clip;
+      photo.style.webkitClipPath = clip;
+      photo.style.filter = "brightness(" + (1 - 0.3 * a) + ") saturate(" + (1 - 0.35 * a) + ")";
+      photo.style.setProperty("--shade", 1 - a);
+
+      const c = clamp(p / 0.12);
+      caption.style.opacity = 1 - c;
+      caption.style.transform = "translateY(" + -40 * c + "px)";
+
+      marquee.style.opacity = clamp((p - 0.08) / 0.2);
+      mq1.style.transform = "translateX(" + -p * vw * 0.5 + "px)";
+      mq2.style.transform = "translateX(" + p * vw * 0.5 + "px)";
+
+      const draw = clamp((p - 0.3) / 0.45);
+      path.style.strokeDashoffset = len * (1 - draw);
+      path.style.opacity = draw > 0 ? 1 : 0;
+      const fill = clamp((p - 0.72) / 0.13);
+      path.style.fillOpacity = fill;
+
+      if (fill >= 1 && !sparkled) {
+        sparkled = true;
+        sparkles(30);
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { update.done = false; onScroll(); });
+    update();
+  }
+
+  function setupStrip() {
+    // Duplica las fotos de la tira para que el loop no tenga cortes.
+    const track = document.getElementById("strip-track");
+    Array.from(track.children).forEach(function (el) {
+      const clone = el.cloneNode(true);
+      clone.alt = "";
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
     });
   }
 
+  function setupSlideshow() {
+    const box = document.getElementById("slideshow");
+    let i = 0;
+    const show = function () {
+      const items = box.children;
+      Array.from(items).forEach(function (el, k) { el.classList.toggle("active", k === i); });
+      i = (i + 1) % items.length;
+    };
+    show();
+    setInterval(show, 4500);
+  }
+
   function setupReveal() {
-    const els = document.querySelectorAll(".reveal");
+    const els = document.querySelectorAll(".reveal, .slide-in");
     if (!("IntersectionObserver" in window)) {
       els.forEach(function (el) { el.classList.add("visible"); });
       return;
@@ -160,14 +243,16 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     bindTexts();
-    setupPhoto();
+    setupStrip();
+    setupImages();
     setupLinks();
     setupDressCode();
     setupGift();
     updateCountdown();
     setInterval(updateCountdown, 1000);
-    ["cover-stars", "hero-stars", "rsvp-stars", "footer-stars"].forEach(function (id) { makeStars(id, 45); });
-    setupCover();
+    document.querySelectorAll(".stars").forEach(function (box) { makeStars(box, 45); });
+    setupIntro();
+    setupSlideshow();
     setupReveal();
   });
 })();

@@ -2,11 +2,27 @@
 
 Invitación digital general (un solo link para todos), pensada primero para celular.
 
-- `index.html` — estructura de la invitación.
-- `css/style.css` — diseño (paleta azul noche, dorado y marfil; fuentes Great Vibes, Cormorant Garamond y Jost).
-- `js/config.js` — **datos del evento: editá acá** fecha, hora, lugar, dress code, link del Google Forms, alias y foto.
-- `js/main.js` — portada que se abre, cuenta regresiva, mapa, botón para agendar, copiar alias.
-- `images/` — poné acá la foto de Amanda y cargá la ruta en `photoSrc`.
+- `index.html` — estructura.
+- `css/style.css` — diseño (azul noche, dorado y marfil; Great Vibes, Cormorant Garamond y Jost).
+- `js/config.js` — **datos del evento: editá acá** fecha, hora, lugar, dress code, Google Forms, alias.
+- `js/main.js` — efecto de scroll de la portada, cuenta regresiva, mapa, agendar, galerías.
+
+## Fotos y GIFs
+
+Subí los archivos a `images/` **con estos nombres exactos** (si falta alguno, la página muestra
+un recuadro indicando qué archivo va ahí):
+
+| Archivo | Dónde aparece |
+|---|---|
+| `portada.jpg` | Foto grande del inicio (vertical, cara centrada arriba). Al scrollear se encuadra y se dibuja "Mis XV". |
+| `gif-1.gif` | Arco debajo de la frase de bienvenida |
+| `foto-1.jpg` a `foto-3.jpg` | Polaroids que entran volando desde los costados |
+| `foto-4.jpg` a `foto-9.jpg` | Tira de fotos que corre sola ("Momentos") |
+| `gif-2.gif`, `gif-3.gif` | Dos marcos verticales debajo de la tira |
+| `foto-10.jpg` a `foto-12.jpg` | Fondo que va cambiando en "¿Me acompañás?" |
+| `foto-13.jpg` | Foto redonda del cierre |
+
+Tip: los GIFs conviene que pesen menos de 3–4 MB cada uno para que carguen rápido en el celular.
 
 ## Publicar en GitHub Pages
 

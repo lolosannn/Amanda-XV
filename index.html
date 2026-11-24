@@ -14,69 +14,83 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=1" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
-<body class="is-locked">
-  <!-- Portada: dos puertas que se abren al tocar el sello -->
-  <div id="cover" class="cover" aria-label="Portada de la invitación">
-    <div class="cover-door cover-door--left"></div>
-    <div class="cover-door cover-door--right"></div>
-    <div class="stars" id="cover-stars" aria-hidden="true"></div>
-
-    <div class="cover-content">
-      <p class="eyebrow eyebrow--light">Estás invitado/a</p>
-      <h1 class="script cover-name" data-bind="celebrantName">Amanda</h1>
-      <p class="cover-sub">Mis XV años</p>
-
-      <button id="open-btn" class="seal" type="button" aria-label="Abrir invitación">
-        <span class="seal-ring"></span>
-        <span class="seal-letter" data-bind="initial">A</span>
-      </button>
-      <p class="cover-hint">Tocá para abrir</p>
-    </div>
-  </div>
-
+<body>
   <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
 
-  <main id="invitation">
-    <!-- Hero -->
-    <section class="hero night">
-      <div class="stars" id="hero-stars" aria-hidden="true"></div>
-      <div class="hero-inner reveal">
-        <p class="eyebrow eyebrow--light">Mis XV</p>
-        <div class="arch">
-          <img id="photo" class="arch-photo" alt="Amanda" hidden />
-          <div id="photo-fallback" class="arch-monogram">
-            <span class="script" data-bind="initial">A</span>
-            <small>XV</small>
-          </div>
-        </div>
-        <h2 class="script hero-name" data-bind="celebrantName">Amanda</h2>
-        <p class="hero-date" data-bind="dateText"></p>
-      </div>
-      <a href="#mensaje" class="scroll-cue" aria-label="Bajar">
-        <span></span>
-      </a>
-    </section>
+  <!-- ============ INTRO CON SCROLL ============
+       La foto arranca a pantalla completa; al scrollear se encuadra,
+       aparece el texto que corre detrás y se dibuja "Mis XV". -->
+  <section class="intro" id="intro">
+    <div class="intro-sticky">
+      <svg class="intro-lines" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 120C80 60 140 180 240 130S380 40 430 90" />
+        <path d="M-20 260C60 210 160 320 250 270S360 190 430 240" />
+        <path d="M-20 420C90 360 150 470 260 420S350 350 430 390" />
+        <path d="M-20 580C70 520 170 640 260 580S370 520 430 560" />
+        <path d="M-20 730C100 680 160 780 270 730S370 670 430 710" />
+        <path d="M60 -20C120 120 20 260 90 400S40 640 110 820" />
+        <path d="M300 -20C250 150 350 300 290 450S340 680 300 820" />
+      </svg>
 
-    <!-- Mensaje -->
+      <div class="intro-marquee" id="intro-marquee" aria-hidden="true">
+        <div class="mq-row mq-row--serif" id="mq-1"><div class="mq-track"><span>AMANDA · MIS XV · AMANDA · MIS XV ·&nbsp;</span><span>AMANDA · MIS XV · AMANDA · MIS XV ·&nbsp;</span></div></div>
+        <div class="mq-row mq-row--sans" id="mq-2"><div class="mq-track"><span data-bind="marqueeText">UNA NOCHE PARA RECORDAR ·&nbsp;</span><span data-bind="marqueeText">UNA NOCHE PARA RECORDAR ·&nbsp;</span></div></div>
+      </div>
+
+      <div class="intro-photo" id="intro-photo">
+        <img class="photo" data-src="images/portada.jpg" data-label="Foto de portada" alt="Amanda" />
+      </div>
+
+      <div class="intro-caption" id="intro-caption">
+        <p class="eyebrow eyebrow--light">Mis XV</p>
+        <h1 class="script intro-name" data-bind="celebrantName">Amanda</h1>
+        <p class="intro-cue">Deslizá <span aria-hidden="true">↓</span></p>
+      </div>
+
+      <svg class="intro-sign" id="intro-sign" viewBox="-7 20 780 235" aria-label="Mis XV" role="img">
+        <path id="sign-path" d="M273 223L273 223Q270 222.6 264.8 221.5Q259.6 220.4 254.2 217.2Q248.8 214 245 207.5Q241.2 201 241.2 190.2L241.2 190.2Q241.2 177.8 246.3 162.9Q251.4 148 258.8 131.8Q266.2 115.6 273 99.8L273 99.8Q278.4 87.2 278.4 80.6L278.4 80.6Q278.4 74 273.4 74L273.4 74Q267.8 74 256.7 82.9Q245.6 91.8 231 109.8L231 109.8Q227.2 114.6 221.2 123.1Q215.2 131.6 208.4 141.9Q201.6 152.2 195.1 162.7Q188.6 173.2 183.7 182Q178.8 190.8 176.6 196L176.6 196Q174 202.2 170.6 204.5Q167.2 206.8 164.2 206.8L164.2 206.8Q161.6 206.8 159.8 205.4L159.8 205.4Q157.8 204 157.8 202L157.8 202Q157.8 200.8 158.4 200L158.4 200Q159.6 197.6 164.4 189Q169.2 180.4 175.6 166.2Q182 152 187.8 133.2L187.8 133.2Q189.6 127.4 191.5 119.8Q193.4 112.2 195 104.1Q196.6 96 197.7 88.9Q198.8 81.8 198.8 77.4L198.8 77.4Q198.8 70.4 196.4 67.1Q194 63.8 190 63.8L190 63.8Q185.6 63.8 180 67.6Q174.4 71.4 168.6 78.6L168.6 78.6Q158.6 91.2 151 101.9Q143.4 112.6 137.1 123.2Q130.8 133.8 124.7 145.8Q118.6 157.8 111.8 172.7Q105 187.6 96.2 207.2L96.2 207.2Q94.8 210.4 91.5 211.8Q88.2 213.2 85.4 213.2L85.4 213.2Q82.6 213.2 80.8 212Q79 210.8 79.6 208.6L79.6 208.6Q84 201.6 89.4 191.1Q94.8 180.6 100.4 167.8Q106 155 111.2 141.2Q116.4 127.4 120.5 114.2Q124.6 101 127 89.4Q129.4 77.8 129.4 69.6L129.4 69.6Q129.4 54.2 122.9 47.6Q116.4 41 106.2 41L106.2 41Q97.2 41 86.4 45.4Q75.6 49.8 64.7 57.4Q53.8 65 44.2 74.6L44.2 74.6Q30.4 88.4 22.5 104.6Q14.6 120.8 14.6 137.4L14.6 137.4Q14.6 148.6 18.8 156.4Q23 164.2 29.9 168.2Q36.8 172.2 45.2 172.2L45.2 172.2Q53.8 172.2 61.3 167.9Q68.8 163.6 74.5 156.7Q80.2 149.8 83.4 142.1Q86.6 134.4 86.6 127.6L86.6 127.6Q86.6 121.8 83.4 118Q80.2 114.2 73.2 114.2L73.2 114.2Q72.4 114.2 71.5 114.3Q70.6 114.4 69.6 114.4L69.6 114.4L69 114.4Q67.6 114.4 66.4 113.9Q65.2 113.4 65.2 112.6L65.2 112.6Q65.2 111.8 67.3 110.8Q69.4 109.8 75 109.8L75 109.8Q84 109.8 88.5 115.1Q93 120.4 93 128.6L93 128.6Q93 136.6 88.9 145Q84.8 153.4 77.8 160.6Q70.8 167.8 62.1 172.2Q53.4 176.6 44.2 176.6L44.2 176.6Q33.4 176.6 24.1 171.6Q14.8 166.6 9.2 157.1Q3.6 147.6 3.6 134.4L3.6 134.4Q3.6 121.8 8.8 109.5Q14 97.2 22.3 86.3Q30.6 75.4 40 67L40 67Q50.4 57.6 62 50.9Q73.6 44.2 85.1 40.5Q96.6 36.8 106.6 36.8L106.6 36.8Q121.4 36.8 131.1 45.6Q140.8 54.4 140.8 74L140.8 74Q140.8 82 138.6 92.3Q136.4 102.6 133.4 112.9Q130.4 123.2 127.6 131.2L127.6 131.2L128 131.2Q135.2 118.2 140.9 108.9Q146.6 99.6 152.4 91.6Q158.2 83.6 165.4 74.8L165.4 74.8Q171.6 67.4 179.6 63Q187.6 58.6 195 58.6L195 58.6Q201.6 58.6 206.2 63Q210.8 67.4 210.8 78L210.8 78Q210.8 79.2 210.8 80Q210.8 80.8 210.6 82.4L210.6 82.4Q208.8 101.6 203 120.1Q197.2 138.6 191 157.4L191 157.4Q197.2 147.8 207.8 133Q218.4 118.2 231 102.4L231 102.4Q246.4 83.2 259.6 73.6Q272.8 64 281.4 64L281.4 64Q292.2 64 292.2 77.2L292.2 77.2Q292.2 82.2 290.3 89.2Q288.4 96.2 284.4 104L284.4 104Q280 112.8 274.7 124.3Q269.4 135.8 264.6 148.4Q259.8 161 256.7 173.1Q253.6 185.2 253.6 195.4L253.6 195.4Q253.6 206.4 258.7 213.1Q263.8 219.8 276.4 219.8L276.4 219.8L277.6 219.8Q280.6 219.8 280.6 221L280.6 221Q280.6 221.8 278.6 222.6Q276.6 223.4 273 223ZM288.8 200L288.8 200Q281.4 200 278.4 195.7Q275.4 191.4 275.4 185.8L275.4 185.8Q275.4 182.8 276.1 179.7Q276.8 176.6 277.8 174L277.8 174L291.2 139.8Q291.8 138.2 291.8 137L291.8 137Q291.8 135 290.8 133.5Q289.8 132 289.4 131.4L289.4 131.4L300.4 131Q303.4 130.8 304.7 131.7Q306 132.6 306 133.8L306 133.8Q306 135 304.6 138.2L304.6 138.2Q302.6 143 299.2 150.2Q295.8 157.4 292.5 165Q289.2 172.6 286.9 179.2Q284.6 185.8 284.6 189.4L284.6 189.4Q284.6 192 285.9 193.8Q287.2 195.6 290.4 195.6L290.4 195.6Q294.6 195.6 298.7 192.3Q302.8 189 306.4 183.8Q310 178.6 313.1 172.6Q316.2 166.6 318.4 161.4L318.4 161.4Q320.8 161.4 320.8 163.2L320.8 163.2Q318.8 168.2 315.6 174.6Q312.4 181 308.3 186.7Q304.2 192.4 299.3 196.2Q294.4 200 288.8 200ZM306.6 118.6L306.6 118.6Q304 118.6 302.1 116.6Q300.2 114.6 300.2 111.8L300.2 111.8Q300.2 108.4 303 105.7Q305.8 103 309.2 103L309.2 103Q312 103 314 104.8Q316 106.6 316 109.4L316 109.4Q316 113 313.2 115.8Q310.4 118.6 306.6 118.6ZM322.6 200.8L322.6 200.8Q314.4 200.8 309.3 195.7Q304.2 190.6 304.2 185L304.2 185Q304.2 180.4 306.5 176.5Q308.8 172.6 312.6 172.6L312.6 172.6L312.8 172.2Q317.2 164.2 321.3 155.9Q325.4 147.6 330.4 138.2L330.4 138.2Q334.6 130.4 339.5 125.4Q344.4 120.4 351 120.4L351 120.4Q352.6 120.4 355.4 121.1Q358.2 121.8 358.2 124L358.2 124Q358.2 125.6 356.4 125.6L356.4 125.6Q355 125.6 353.3 124.8Q351.6 124 350.6 124L350.6 124Q346.8 124 344.2 128.4Q341.6 132.8 341.6 137.8L341.6 137.8Q341.6 143.2 343.4 147.5Q345.2 151.8 347.6 155.8Q350 159.8 351.8 163.9Q353.6 168 353.6 172.8L353.6 172.8Q353.6 182.4 349.9 188.3Q346.2 194.2 340.2 197.2L340.2 197.2L340.4 197.2Q351 197.2 357.9 187.3Q364.8 177.4 371.6 161.4L371.6 161.4Q374 161.4 374 163.2L374 163.2Q370.2 172.2 365.6 180.8Q361 189.4 354.8 195Q348.6 200.6 339.6 200.6L339.6 200.6Q335.8 200.6 332.6 199.8L332.6 199.8Q328.0 200.8 322.6 200.8ZM319.6 179.6L319.6 179.6Q319.6 184.4 321.8 188.8Q324.0 193.2 329.8 195.4L329.8 195.4Q335.0 192.4 337.9 186.1Q340.8 179.8 340.8 173L340.8 173Q340.8 167.4 339.6 161.6Q338.4 155.8 337.1 150.2Q335.8 144.6 335.8 140.2L335.8 140.2Q335.8 138.8 335.9 137.7Q336.0 136.6 336.2 135.6L336.2 135.6Q332.6 141 328.9 148.2Q325.2 155.4 321.8 162Q318.4 168.6 315.6 172.8L315.6 172.8Q319.6 173.4 319.6 179.6ZM313.0 189.6L313.0 189.6Q313.0 192.8 315.2 195.2Q317.4 197.6 321.8 197.6L321.8 197.6Q323.8 197.6 325.6 197.2L325.6 197.2Q321.4 194.6 318.9 190.6Q316.4 186.6 316.4 181.4L316.4 181.4Q314.6 183.4 313.8 185.5Q313.0 187.6 313.0 189.6ZM372.2 245.2L372.2 245.2Q369.8 245.2 369.8 242.6L369.8 242.6Q369.8 239.2 373.6 234L373.6 234Q389.4 212 409.1 192Q428.8 172 450.5 154.1Q472.2 136.2 494.2 120.6L494.2 120.6L494.2 111Q494.2 96.2 493.5 86.5Q492.8 76.8 491.2 70.2L491.2 70.2Q489.2 60.8 483.6 57Q478 53.2 470.6 53.2L470.6 53.2Q465.8 53.2 460.6 54.6Q455.4 56 450.2 58.4L450.2 58.4Q441.8 62.2 434 70Q426.2 77.8 419.2 84.8L419.2 84.8Q419 85 418.2 85L418.2 85Q417.2 85 415.8 84.3Q414.4 83.6 414.4 82L414.4 82Q414.4 80.6 416 78.4L416 78.4Q416.6 77.4 420.9 73.5Q425.2 69.6 432 64.6Q438.8 59.6 447.2 54.8Q455.6 50 464.4 46.8Q473.2 43.6 481.4 43.6L481.4 43.6Q486.6 43.6 491.3 45.2Q496 46.8 499.8 50.4L499.8 50.4Q503.2 53.4 505.2 62.3Q507.2 71.2 508 83.7Q508.8 96.2 508.6 110.2L508.6 110.2Q528.6 96 545.8 84.7Q563 73.4 576.8 63.6Q590.6 53.8 600 44.6L600 44.6Q605.8 39 610.6 36.2Q615.4 33.4 617.4 33.4L617.4 33.4Q619 33.4 619 34.8L619 34.8Q619 36 617.1 38.7Q615.2 41.4 611 45.6L611 45.6Q603.6 52.8 588.5 63.3Q573.4 73.8 553 87.4Q532.6 101 509 118L509 118Q508.8 124.8 508.7 131.9Q508.6 139 508.6 145.8L508.6 145.8Q508.6 159.2 509.2 170.5Q509.8 181.8 511.4 188L511.4 188Q513.8 197 518 201.1Q522.2 205.2 527.2 205.2L527.2 205.2Q536.6 205.2 546.6 193.5Q556.6 181.8 564.2 161.4L564.2 161.4Q566.6 161.4 566.6 163.2L566.6 163.2Q559.4 182.2 550.6 194.4Q541.8 206.6 532.7 212.3Q523.6 218 515.8 218L515.8 218Q508.4 218 502.9 212.6Q497.4 207.2 495.2 197L495.2 197Q494.4 193.2 494 186.7Q493.6 180.2 493.6 170.4L493.6 170.4Q493.6 161.2 493.9 150.5Q494.2 139.8 494.4 128.4L494.4 128.4Q473.2 143.6 453 160.4Q432.8 177.2 415.3 195.5Q397.8 213.8 384.8 234L384.8 234Q380.8 240.2 377.6 242.7Q374.4 245.2 372.2 245.2ZM701.8 68.2L701.8 68.2Q701.8 75.8 698.9 86.9Q696 98 691.3 111.1Q686.6 124.2 681.4 137.8Q676.2 151.4 671.5 164.1Q666.8 176.8 663.9 187.1Q661 197.4 661 203.6L661 203.6Q661 213 667.2 213L667.2 213Q673.2 213 681.8 207.5Q690.4 202 700.1 192.7Q709.8 183.4 719.2 171.5Q728.6 159.6 736.3 146.8Q744 134 748.6 121.5Q753.2 109 753.2 98.6L753.2 98.6Q753.2 91.6 751.3 86Q749.4 80.4 743.4 80.4L743.4 80.4Q740.8 80.4 739.3 79.3Q737.8 78.2 737.8 77.2L737.8 77.2Q737.8 75.2 741.2 75.2L741.2 75.2Q743.6 75.2 747.3 76.9Q751 78.6 754.7 82.1Q758.4 85.6 761 91Q763.6 96.4 763.6 103.8L763.6 103.8Q763.6 113 758.7 125.1Q753.8 137.2 745.5 150.1Q737.2 163 726.7 175.3Q716.2 187.6 704.8 197.5Q693.4 207.4 682.5 213.3Q671.6 219.2 662.4 219.2L662.4 219.2Q654.6 219.2 652 214.4Q649.4 209.6 649.4 201.8L649.4 201.8Q649.4 189.6 653.5 175.2Q657.6 160.8 663.7 145.3Q669.8 129.8 675.9 114.4Q682 99 686.1 84.8Q690.2 70.6 690.2 58.6L690.2 58.6Q690.2 45 682.5 40.2Q674.8 35.4 662.4 35.4L662.4 35.4Q650.2 35.4 636.5 40Q622.8 44.6 609.7 53Q596.6 61.4 586 73.1Q575.4 84.8 569.1 99.1Q562.8 113.4 562.8 129.8L562.8 129.8Q562.8 139.4 566.1 147.7Q569.4 156 576.8 161.1Q584.2 166.2 596.2 166.2L596.2 166.2Q605.2 166.2 613.5 162.4Q621.8 158.6 628.2 152.1Q634.6 145.6 638.4 137.6Q642.2 129.6 642.2 121.2L642.2 121.2Q642.2 114.4 639.4 109.3Q636.6 104.2 630 104.2L630 104.2Q627.4 104.2 624.6 105Q621.8 105.8 620.8 105.8L620.8 105.8Q619.8 105.8 619.8 104.6L619.8 104.6Q619.8 104.2 620.2 103.6Q620.6 103 621.6 102.4L621.6 102.4Q623.8 101.2 627 100.5Q630.2 99.8 632.6 99.8L632.6 99.8Q641.4 99.8 646.2 106Q651 112.2 651 121L651 121Q651 130.6 646 139.6Q641 148.6 632.7 155.8Q624.4 163 614.1 167.2Q603.8 171.4 593 171.4L593 171.4Q579.6 171.4 570.3 164.8Q561 158.2 556.3 147.5Q551.6 136.8 551.6 124.6L551.6 124.6Q551.6 108.8 557.9 94.5Q564.2 80.2 575.2 68.5Q586.2 56.8 600.2 48.2Q614.2 39.6 629.7 34.9Q645.2 30.2 660.6 30.2L660.6 30.2Q672.2 30.2 681.5 34Q690.8 37.8 696.3 46.1Q701.8 54.4 701.8 68.2Z" />
+      </svg>
+    </div>
+  </section>
+
+  <main id="invitation">
+    <!-- Mensaje + GIF 1 -->
     <section id="mensaje" class="section ivory">
-      <div class="container reveal">
-        <div class="ornament" aria-hidden="true"></div>
-        <p class="quote">
+      <div class="container">
+        <div class="ornament reveal" aria-hidden="true"></div>
+        <p class="quote reveal">
           Hay momentos que merecen convertirse en recuerdos,<br />
           y quiero que seas parte de uno de ellos.
         </p>
-        <p class="lead">
-          Te invito a celebrar conmigo una noche muy especial:
-        </p>
-        <p class="script big-script">mis quince años</p>
-        <div class="ornament" aria-hidden="true"></div>
+        <div class="arch reveal">
+          <img class="photo" data-src="images/gif-1.gif" data-label="GIF 1" alt="" />
+        </div>
+        <p class="lead reveal">Te invito a celebrar conmigo una noche muy especial:</p>
+        <p class="script big-script reveal">mis quince años</p>
+        <p class="hero-date reveal" data-bind="dateText"></p>
+      </div>
+    </section>
+
+    <!-- Polaroids que entran desde los costados -->
+    <section class="section blush polaroids-section">
+      <div class="polaroids">
+        <figure class="polaroid slide-in from-left" style="--rot:-7deg">
+          <img class="photo" data-src="images/foto-1.jpg" data-label="Foto 1" alt="" />
+        </figure>
+        <figure class="polaroid slide-in from-right" style="--rot:5deg">
+          <img class="photo" data-src="images/foto-2.jpg" data-label="Foto 2" alt="" />
+        </figure>
+        <figure class="polaroid slide-in from-left" style="--rot:-3deg">
+          <img class="photo" data-src="images/foto-3.jpg" data-label="Foto 3" alt="" />
+        </figure>
       </div>
     </section>
 
     <!-- Cuenta regresiva -->
     <section class="section night countdown-section">
+      <div class="stars" aria-hidden="true"></div>
       <div class="container reveal">
         <p class="eyebrow eyebrow--light">Falta muy poco</p>
         <div class="countdown" aria-live="polite">
@@ -112,13 +126,36 @@
             <p><strong data-bind="venueName"></strong><br /><span data-bind="venueAddress"></span></p>
           </article>
         </div>
-
         <div class="map-wrap reveal">
           <iframe id="map-frame" title="Mapa del lugar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
         <div class="center reveal">
           <a id="map-link" class="btn" href="#" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Tira de fotos que corre sola -->
+    <section class="strip-section night">
+      <p class="eyebrow eyebrow--light reveal">Momentos</p>
+      <div class="strip">
+        <div class="strip-track" id="strip-track">
+          <img class="photo" data-src="images/foto-4.jpg" data-label="Foto 4" alt="" />
+          <img class="photo" data-src="images/foto-5.jpg" data-label="Foto 5" alt="" />
+          <img class="photo" data-src="images/foto-6.jpg" data-label="Foto 6" alt="" />
+          <img class="photo" data-src="images/foto-7.jpg" data-label="Foto 7" alt="" />
+          <img class="photo" data-src="images/foto-8.jpg" data-label="Foto 8" alt="" />
+          <img class="photo" data-src="images/foto-9.jpg" data-label="Foto 9" alt="" />
+        </div>
+      </div>
+      <!-- GIFs 2 y 3 -->
+      <div class="gif-pair">
+        <figure class="gif-frame slide-in from-left" style="--rot:-2deg">
+          <img class="photo" data-src="images/gif-2.gif" data-label="GIF 2" alt="" />
+        </figure>
+        <figure class="gif-frame slide-in from-right" style="--rot:2deg">
+          <img class="photo" data-src="images/gif-3.gif" data-label="GIF 3" alt="" />
+        </figure>
       </div>
     </section>
 
@@ -144,9 +181,13 @@
       </div>
     </section>
 
-    <!-- Confirmación -->
-    <section class="section night">
-      <div class="stars" id="rsvp-stars" aria-hidden="true"></div>
+    <!-- Confirmación con fotos que van cambiando de fondo -->
+    <section class="section rsvp">
+      <div class="slideshow" id="slideshow" aria-hidden="true">
+        <img class="photo" data-src="images/foto-10.jpg" data-label="Foto 10" alt="" />
+        <img class="photo" data-src="images/foto-11.jpg" data-label="Foto 11" alt="" />
+        <img class="photo" data-src="images/foto-12.jpg" data-label="Foto 12" alt="" />
+      </div>
       <div class="container reveal">
         <h3 class="section-title section-title--light">¿Me acompañás?</h3>
         <p class="lead lead--light">
@@ -175,20 +216,23 @@
 
     <!-- Cierre -->
     <footer class="closing night">
-      <div class="stars" id="footer-stars" aria-hidden="true"></div>
-      <div class="container reveal">
-        <p class="quote quote--light">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="container">
+        <div class="closing-photo reveal">
+          <img class="photo" data-src="images/foto-13.jpg" data-label="Foto 13" alt="" />
+        </div>
+        <p class="quote quote--light reveal">
           Hay noches que se vuelven inolvidables<br />por las personas que elegimos para compartirlas.
         </p>
-        <p class="script closing-name">¡Te espero!</p>
-        <p class="signature">— <span data-bind="celebrantName">Amanda</span></p>
+        <p class="script closing-name reveal">¡Te espero!</p>
+        <p class="signature reveal">— <span data-bind="celebrantName">Amanda</span></p>
       </div>
     </footer>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
