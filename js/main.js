@@ -30,6 +30,19 @@
     });
   }
 
+  // Ilustraciones del dress code: si existe la imagen (por ej. generada
+  // con Gemini) en images/, reemplaza al dibujo SVG.
+  function setupDressArt() {
+    document.querySelectorAll(".dress-img").forEach(function (img) {
+      img.onload = function () {
+        img.hidden = false;
+        const svg = img.parentNode.querySelector(".dress-svg");
+        if (svg) svg.remove();
+      };
+      img.src = img.dataset.src;
+    });
+  }
+
   function setupLinks() {
     const place = C.venueName + ", " + C.venueAddress;
     const q = encodeURIComponent(place);
@@ -246,6 +259,7 @@
     setupStrip();
     setupImages();
     setupLinks();
+    setupDressArt();
     setupDressCode();
     setupGift();
     updateCountdown();

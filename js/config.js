@@ -19,6 +19,9 @@ const EVENT_CONFIG = {
 
   // Dress code.
   dressCode: "Elegante",
+  dressNote: "Vestimenta de gala", // TODO
+  dressMen: "Traje", // TODO
+  dressWomen: "Vestido largo o de cóctel", // TODO
   forbiddenColors: [
     // { name: "Blanco", hex: "#ffffff" },
   ],

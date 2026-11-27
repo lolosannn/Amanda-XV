@@ -239,16 +239,52 @@
       
       <div class="container reveal">
         <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#sparkle" /></svg>Dress code<svg class="spark" aria-hidden="true"><use href="#sparkle" /></svg></p>
-        <div class="dress">
-          <svg class="dress-icon" viewBox="0 0 64 120" aria-hidden="true">
-            <path d="M22 6l10 10 10-10M22 6c-6 2-12 4-13 9l-3 38 7 1 2-28 1 88h14l2-60 2 60h14l1-88 2 28 7-1-3-38c-1-5-7-7-13-9"/>
-            <path d="M32 16v40M27 20l5 12 5-12"/>
-          </svg>
-          <p class="script dress-name" data-bind="dressCode">Elegante</p>
-          <svg class="dress-icon" viewBox="0 0 64 120" aria-hidden="true">
-            <path d="M25 6c0 8 2 12 2 18-6 4-8 10-8 14l5 4c-6 20-14 44-18 72h52c-4-28-12-52-18-72l5-4c0-4-2-10-8-14 0-6 2-10 2-18"/>
-            <path d="M24 42c5 3 11 3 16 0"/>
-          </svg>
+        <p class="script dress-name" data-bind="dressCode">Elegante</p>
+        <p class="dress-note" data-bind="dressNote"></p>
+        <div class="dress-grid">
+          <figure class="dress-card">
+            <div class="dress-art">
+              <img class="dress-img" data-src="images/dress-traje.png" alt="" hidden />
+              <svg class="dress-svg" viewBox="0 0 120 260" aria-hidden="true">
+                <ellipse cx="60" cy="26" rx="12.5" ry="15.5" />
+                <path d="M47.5 24C47 12 53 8 60 8S73 11 72.5 24C70 17 64 15 58 16S50 19 47.5 24Z" class="ink-fill" />
+                <path d="M55 40V50M65 40V50" />
+                <path d="M30 58Q60 46 90 58" />
+                <path d="M30 58Q27 90 24 122L32 124L38 72M90 58Q93 90 96 122L88 124L82 72" />
+                <path d="M38 64L36 142H84L82 64" />
+                <path d="M54 50L45 65L55 92L60 112M66 50L75 65L65 92L60 112" />
+                <path d="M54 50L60 62L66 50" />
+                <path d="M53 58L60 61.5L53 65ZM67 58L60 61.5L67 65Z" class="gold-fill" />
+                <circle cx="60" cy="120" r="1.6" class="ink-fill" /><circle cx="60" cy="130" r="1.6" class="ink-fill" />
+                <path d="M41 106H52M69 74L76 70L78 75Z" />
+                <circle cx="28" cy="127" r="3.5" /><circle cx="92" cy="127" r="3.5" />
+                <path d="M38 142L40 240H56L60 152L64 240H80L82 142" />
+                <path d="M48 150L48 238M72 150L72 238" class="thin" />
+                <path d="M40 240Q37 248 55 248L57 240M80 240Q83 248 65 248L63 240" class="ink-fill" />
+              </svg>
+            </div>
+            <figcaption><span class="dress-who">Ellos</span><span data-bind="dressMen"></span></figcaption>
+          </figure>
+          <figure class="dress-card">
+            <div class="dress-art">
+              <img class="dress-img" data-src="images/dress-vestido.png" alt="" hidden />
+              <svg class="dress-svg" viewBox="0 0 120 260" aria-hidden="true">
+                <ellipse cx="60" cy="24" rx="11" ry="14" />
+                <path d="M49 22C48 10 54 6 60 6S73 9 72 22C74 34 78 44 84 52C76 50 72 42 70 30C68 20 62 16 56 18S50 20 49 22Z" class="ink-fill" />
+                <path d="M56 37V46M64 37V46" />
+                <path d="M53 47Q47 50 45 62L41 112M67 47Q73 50 75 62L79 112" />
+                <path d="M47 64L45 110M73 64L75 110" class="thin" />
+                <path d="M52 56L54 46M68 56L66 46" />
+                <path d="M51 56Q55 63 60 58Q65 63 69 56L68 92Q60 95 52 92Z" />
+                <path d="M52 92Q60 95 68 92L68 97Q60 100 52 97Z" class="gold-fill" />
+                <circle cx="42" cy="115" r="3" /><circle cx="78" cy="115" r="3" />
+                <path d="M52 97Q47 150 41 200Q32 238 14 256H106Q90 238 81 200Q74 150 68 97" />
+                <path d="M58 100Q54 170 46 254M62 100Q68 170 80 254M60 122Q59 190 62 256" class="thin" />
+                <path d="M30 236Q40 230 50 238M70 238Q82 230 92 236" class="thin" />
+              </svg>
+            </div>
+            <figcaption><span class="dress-who">Ellas</span><span data-bind="dressWomen"></span></figcaption>
+          </figure>
         </div>
         <div id="forbidden" class="forbidden" hidden>
           <p>Colores reservados</p>
