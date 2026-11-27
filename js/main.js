@@ -126,8 +126,8 @@
   // ===== Intro con scroll =====
   // 0.00–0.30: la foto pasa de pantalla completa a un recuadro y aparece
   //            el texto que corre por detrás.
-  // 0.30–0.75: se dibuja "Mis 15" en cursiva sobre la foto.
-  // 0.72–0.85: se rellena la letra y caen destellos.
+  // 0.30–0.60: se dibuja "Mis XV" en cursiva sobre la foto.
+  // 0.50–0.62: se rellena la letra y caen destellos.
   function setupIntro() {
     const intro = document.getElementById("intro");
     const photo = document.getElementById("intro-photo");
@@ -169,10 +169,10 @@
       mq1.style.transform = "translateX(" + -p * vw * 0.5 + "px)";
       mq2.style.transform = "translateX(" + p * vw * 0.5 + "px)";
 
-      const draw = clamp((p - 0.3) / 0.45);
+      const draw = clamp((p - 0.3) / 0.3);
       path.style.strokeDashoffset = len * (1 - draw);
       path.style.opacity = draw > 0 ? 1 : 0;
-      const fill = clamp((p - 0.72) / 0.13);
+      const fill = clamp((p - 0.5) / 0.12);
       path.style.fillOpacity = fill;
 
       if (fill >= 1 && !sparkled) {

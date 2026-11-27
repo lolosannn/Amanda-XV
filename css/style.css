@@ -308,7 +308,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ============ INTRO CON SCROLL ============ */
-.intro { position: relative; height: 340vh; background: var(--night); }
+.intro { position: relative; height: 250vh; background: var(--night); }
 .intro-sticky {
   position: sticky;
   top: 0;
@@ -544,8 +544,8 @@ body { font-size: 1.28rem; line-height: 1.6; font-optical-sizing: auto; }
 .intro-cue { font-size: 0.85rem; }
 .mq-row--sans span { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .mq-row--serif span { font-family: var(--sans); font-weight: 500; font-size: clamp(3.4rem, 14vw, 9rem); letter-spacing: 0.04em; }
-.intro-sign { width: min(98vw, 900px); }
-.intro-sign path { stroke-width: 2.6; }
+
+.intro-sign path { stroke-width: 3.5; }
 
 .section-title { font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 400; font-style: italic; }
 .lead { font-size: 1.35rem; }
