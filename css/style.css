@@ -7,9 +7,9 @@
   --blush: #f1e3df;
   --ink: #2a2f45;
   --muted: #6b6f82;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --script: "Great Vibes", cursive;
-  --sans: "Jost", system-ui, sans-serif;
+  --serif: "Bodoni Moda", "Didot", Georgia, serif;
+  --script: "Ballet", cursive;
+  --sans: "Cinzel", "Trajan Pro", serif;
 }
 
 * { box-sizing: border-box; }
@@ -109,7 +109,7 @@ img { max-width: 100%; display: block; }
 
 .big-script { font-size: clamp(3rem, 13vw, 4.5rem); color: var(--gold); margin: 0.2rem 0 1.5rem; }
 
-.ornament {
+.ornament-old {
   width: 180px;
   height: 14px;
   margin: 0 auto;
@@ -118,7 +118,7 @@ img { max-width: 100%; display: block; }
     linear-gradient(var(--gold), var(--gold)) right center / 70px 1px no-repeat;
   position: relative;
 }
-.ornament::before {
+.ornament-old::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -128,7 +128,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--gold);
   transform: translate(-50%, -50%) rotate(45deg);
 }
-.ornament::after {
+.ornament-old::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -532,3 +532,111 @@ img { max-width: 100%; display: block; }
   padding: 6px;
 }
 .closing-photo .photo, .closing-photo .ph { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* ============ TIPOGRAFÍA Y ADORNOS (v3) ============ */
+body { font-size: 1.28rem; line-height: 1.6; font-optical-sizing: auto; }
+.script { line-height: 1.35; padding: 0 0.15em; }
+.eyebrow { font-size: 0.95rem; letter-spacing: 0.3em; font-weight: 500; display: inline-flex; align-items: center; gap: 0.7em; }
+.spark { width: 0.8em; height: 0.8em; fill: currentColor; }
+.spark .fill-solid { fill: currentColor; }
+
+.intro-name { font-size: clamp(4rem, 19vw, 8rem); }
+.intro-cue { font-size: 0.85rem; }
+.mq-row--sans span { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.mq-row--serif span { font-family: var(--sans); font-weight: 500; font-size: clamp(3.4rem, 14vw, 9rem); letter-spacing: 0.04em; }
+.intro-sign { width: min(98vw, 900px); }
+.intro-sign path { stroke-width: 2.6; }
+
+.section-title { font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 400; font-style: italic; }
+.lead { font-size: 1.35rem; }
+.quote { font-size: clamp(1.6rem, 6.4vw, 2.2rem); line-height: 1.4; }
+.big-script { font-size: clamp(3.4rem, 15vw, 5.5rem); }
+.hero-date { font-size: 0.95rem; color: var(--gold); }
+.detail-card h4 { font-size: 0.95rem; font-weight: 500; }
+.detail-card p { font-size: 1.45rem; }
+.cd-item span { font-family: var(--serif); font-size: clamp(2.3rem, 10vw, 3.2rem); font-weight: 400; }
+.cd-item small { font-size: 0.72rem; letter-spacing: 0.15em; }
+.btn { font-size: 0.92rem; letter-spacing: 0.18em; font-weight: 600; padding: 1.05rem 2.1rem; }
+.btn--small { font-size: 0.8rem; }
+.dress-name { font-size: clamp(3.4rem, 15vw, 5.4rem); }
+.closing-name { font-size: clamp(3.8rem, 17vw, 6rem); }
+.signature { font-size: 1.4rem; }
+.gift-alias { font-size: 1.35rem; }
+.toast { font-size: 0.9rem; }
+.ph { font-family: var(--serif); }
+
+/* Adornos: líneas doradas finas, con relleno muy suave. */
+.ornament, .corner, .title-flower, .arch-flowers, .gift-flower, .wreath {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+svg .fill-soft { fill: rgba(200, 164, 93, 0.14); }
+svg .fill-solid { fill: var(--gold); stroke: none; }
+.night .corner, .title-flower--light { stroke: var(--gold-light); }
+.night .fill-solid, .title-flower--light .fill-solid { fill: var(--gold-light); }
+
+.ornament { display: block; width: min(76vw, 300px); height: 76px; margin: 0.5rem auto; }
+
+.section, .closing { overflow: hidden; }
+.corner { position: absolute; width: clamp(110px, 32vw, 210px); height: clamp(110px, 32vw, 210px); opacity: 0.75; pointer-events: none; }
+.corner--tl { top: -6px; left: -6px; transform: rotate(-90deg) scaleX(-1); }
+.corner--br { bottom: -6px; right: -6px; transform: rotate(90deg) scaleX(-1); }
+.night .corner { opacity: 0.45; }
+
+.title-flower { display: block; width: 46px; height: 46px; margin: 0 auto 0.6rem; }
+
+.arch .arch-flowers {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 125%;
+  height: 80px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.arch-flowers .fill-soft { fill: var(--ivory); }
+
+.gift-box { position: relative; }
+.gift-flower {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translateX(-50%);
+  background: var(--ivory);
+  border-radius: 50%;
+  padding: 4px;
+}
+
+/* Polaroids con cinta tipo washi */
+.polaroid { position: relative; }
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(200, 164, 93, 0.45);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.polaroid:nth-child(2)::before { transform: translateX(-50%) rotate(5deg); background-color: rgba(201, 142, 142, 0.45); }
+
+.closing-photo { position: relative; overflow: visible; }
+.closing-photo .photo, .closing-photo .ph { position: relative; z-index: 1; }
+.wreath { position: absolute; width: 40%; height: 40%; bottom: -6%; z-index: 2; stroke: var(--gold-light); }
+.wreath .fill-solid { fill: var(--gold-light); }
+.wreath--l { left: -8%; transform: rotate(-20deg); }
+.wreath--r { right: -8%; transform: scaleX(-1) rotate(-20deg); }
+.closing .ornament { stroke: var(--gold-light); }
+.closing .ornament .fill-solid { fill: var(--gold-light); }
+
+.closing-photo { margin-bottom: 2.5rem; }
+#calendar-link { white-space: nowrap; letter-spacing: 0.12em; padding-left: 1.6rem; padding-right: 1.6rem; }

@@ -126,7 +126,7 @@
   // ===== Intro con scroll =====
   // 0.00–0.30: la foto pasa de pantalla completa a un recuadro y aparece
   //            el texto que corre por detrás.
-  // 0.30–0.75: se dibuja "Mis XV" en cursiva sobre la foto.
+  // 0.30–0.75: se dibuja "Mis 15" en cursiva sobre la foto.
   // 0.72–0.85: se rellena la letra y caen destellos.
   function setupIntro() {
     const intro = document.getElementById("intro");

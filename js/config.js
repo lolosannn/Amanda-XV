@@ -5,7 +5,7 @@ const EVENT_CONFIG = {
   eventTitle: "Mis XV",
 
   // Texto que se muestra (podés escribirlo como quieras).
-  marqueeText: "12 · 12 · 2026 ·\u00a0", // TODO: texto que corre detrás de la foto
+  marqueeText: "12 ✦ 12 ✦ 2026 ✦\u00a0", // TODO: texto que corre detrás de la foto
   dateText: "Sábado 12 de diciembre de 2026", // TODO
   timeText: "21:00 hs", // TODO
   venueName: "Salón A CONFIRMAR", // TODO
