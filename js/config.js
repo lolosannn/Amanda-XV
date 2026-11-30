@@ -33,6 +33,6 @@ const EVENT_CONFIG = {
   // Regalo (dejá alias vacío para ocultar la sección).
   giftAlias: "amii.san",
   giftHolder: "Amanda Sanchez Alvarez",
-  giftBank: "", // TODO: banco o billetera (ej. "Cuenta de Mercado Pago")
+  giftBank: "Cuenta de Mercado Pago",
 
 };

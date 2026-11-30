@@ -130,7 +130,7 @@
       s.style.setProperty("--dur", dur + "s");
       s.style.setProperty("--delay", delay + "s");
       s.style.setProperty("--drift", (Math.random() - 0.5) * 160 + "px");
-      if (Math.random() > 0.6) s.style.background = "#e8d3a2";
+      if (Math.random() > 0.6) s.style.background = Math.random() > 0.5 ? "#e7b3b8" : "#fff";
       layer.appendChild(s);
       setTimeout(function () { s.remove(); }, (dur + delay) * 1000 + 200);
     }
