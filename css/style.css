@@ -775,3 +775,42 @@ svg .fill-solid { fill: var(--gold); stroke: none; }
 .strip-track .photo, .strip-track .ph,
 .strip-track > :nth-child(even) { height: clamp(140px, 36vw, 230px); border-radius: 12px; }
 .strip-section { padding-bottom: 3rem; }
+
+/* ============ DRESS CODE ELEGANTE SPORT (v7) ============ */
+.dress-name { margin-bottom: 0.6rem; }
+.dress-hanger {
+  width: min(80vw, 340px);
+  margin: 0.5rem auto 0;
+  padding: 3.4rem 1.4rem 1.6rem;
+  background: #fff;
+  border: 1px solid #f0d9d4;
+  border-radius: 999px 999px 24px 24px;
+  box-shadow: 0 10px 30px rgba(110, 60, 70, 0.07);
+  position: relative;
+}
+.dress-hanger::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(196, 154, 98, 0.45);
+  border-radius: 999px 999px 18px 18px;
+  pointer-events: none;
+}
+.dress-hanger svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dress-hanger .thin { stroke-width: 1.1; opacity: 0.55; }
+.dress-hanger .bow { fill: var(--accent); stroke: var(--accent); stroke-width: 1.2; }
+.dress-hanger .bow-line { stroke: var(--accent); stroke-width: 2.2; }
+.dress-hanger .leafy { stroke: var(--gold); stroke-width: 1.1; }
+.dress-hanger .leafy .fill-soft { fill: rgba(196, 154, 98, 0.18); }
+.dress-hanger .leafy .fill-solid { fill: var(--gold); }
+.dress-hanger .spark-g { stroke: none; }
+.dress-hanger .spark-g .fill-solid { fill: var(--gold); }

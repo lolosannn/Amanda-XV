@@ -18,10 +18,7 @@ const EVENT_CONFIG = {
   eventEnd: "2027-01-17T05:00:00-03:00", // TODO: hora de fin aproximada
 
   // Dress code.
-  dressCode: "Elegante",
-  dressNote: "Vestimenta de gala", // TODO
-  dressMen: "Traje", // TODO
-  dressWomen: "Vestido largo o de cóctel", // TODO
+  dressCode: "Elegante Sport",
   forbiddenColors: [
     // { name: "Blanco", hex: "#ffffff" },
   ],

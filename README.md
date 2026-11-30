@@ -21,7 +21,6 @@ un recuadro indicando qué archivo va ahí):
 | `gif-2.gif`, `gif-3.gif` | Dos marcos verticales debajo de la tira |
 | `foto-10.jpg` a `foto-12.jpg` | Fondo que va cambiando en "¿Me acompañás?" |
 | `foto-13.jpg` | Foto redonda del cierre |
-| `dress-traje.png`, `dress-vestido.png` | (Opcional) Ilustraciones del dress code, PNG con fondo transparente. Si no están, se usan los dibujos SVG. |
 
 Tip: los GIFs conviene que pesen menos de 3–4 MB cada uno para que carguen rápido en el celular.
 
