@@ -5,17 +5,17 @@ const EVENT_CONFIG = {
   eventTitle: "Mis XV",
 
   // Texto que se muestra (podés escribirlo como quieras).
-  marqueeText: "12 ✦ 12 ✦ 2026 ✦\u00a0", // TODO: texto que corre detrás de la foto
-  dateText: "Sábado 12 de diciembre de 2026", // TODO
-  timeText: "21:00 hs", // TODO
-  venueName: "Salón A CONFIRMAR", // TODO
-  venueAddress: "Dirección A CONFIRMAR", // TODO
+  marqueeText: "16 ✦ 01 ✦ 2027 ✦\u00a0", // texto que corre detrás de la foto
+  dateText: "Sábado 16 de enero de 2027",
+  timeText: "20:30 hs",
+  venueName: "Casa Mavi",
+  venueAddress: "Fernando de Toro 293, Monte Grande",
 
   // Fecha y hora del evento en formato ISO (hora local de Argentina),
-  // para la cuenta regresiva y el botón "Agendar". Tiene que coincidir
-  // con dateText / timeText.
-  eventStart: "2026-12-12T21:00:00", // TODO
-  eventEnd: "2026-12-13T05:00:00", // TODO
+  // para la cuenta regresiva y el botón "Agendar" (-03:00 = hora argentina).
+  // Tiene que coincidir con dateText / timeText.
+  eventStart: "2027-01-16T20:30:00-03:00",
+  eventEnd: "2027-01-17T05:00:00-03:00", // TODO: hora de fin aproximada
 
   // Dress code.
   dressCode: "Elegante",
@@ -27,12 +27,12 @@ const EVENT_CONFIG = {
   ],
 
   // Confirmación de asistencia.
-  rsvpDeadline: "hasta el 20 de noviembre", // TODO
+  rsvpDeadline: "hasta el 15 de diciembre",
   rsvpFormUrl: "", // TODO: link del Google Forms
 
   // Regalo (dejá alias vacío para ocultar la sección).
-  giftAlias: "", // TODO: ej. "AMANDA.MISXV"
-  giftHolder: "", // TODO: ej. "Amanda Pérez"
-  giftBank: "Cuenta de Mercado Pago",
+  giftAlias: "amii.san",
+  giftHolder: "Amanda Sanchez Alvarez",
+  giftBank: "", // TODO: banco o billetera (ej. "Cuenta de Mercado Pago")
 
 };
