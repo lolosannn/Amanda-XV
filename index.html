@@ -132,7 +132,7 @@
           <svg class="arch-flowers" aria-hidden="true"><use href="#divider" /></svg>
         </div>
         <p class="lead reveal">Te invito a celebrar conmigo una noche muy especial:</p>
-        <p class="script big-script reveal">mis quince años</p>
+        <p class="script big-script reveal">Mis quince años</p>
         <p class="hero-date reveal" data-bind="dateText"></p>
       </div>
     </section>
@@ -211,16 +211,10 @@
     <!-- Tira de fotos que corre sola -->
     <section class="strip-section night">
       <p class="eyebrow eyebrow--light reveal"><svg class="spark" aria-hidden="true"><use href="#sparkle" /></svg>Momentos<svg class="spark" aria-hidden="true"><use href="#sparkle" /></svg></p>
-      <div class="strip">
-        <div class="strip-track" id="strip-track">
-          <img class="photo" data-src="images/foto-4.jpg" data-label="Foto 4" alt="" />
-          <img class="photo" data-src="images/foto-5.jpg" data-label="Foto 5" alt="" />
-          <img class="photo" data-src="images/foto-6.jpg" data-label="Foto 6" alt="" />
-          <img class="photo" data-src="images/foto-7.jpg" data-label="Foto 7" alt="" />
-          <img class="photo" data-src="images/foto-8.jpg" data-label="Foto 8" alt="" />
-          <img class="photo" data-src="images/foto-9.jpg" data-label="Foto 9" alt="" />
-        </div>
-      </div>
+      <!-- Dos filas que se deslizan en sentidos opuestos. Las fotos salen
+           de js/momentos.js (carpeta images/momentos/). -->
+      <div class="strip"><div class="strip-track" id="strip-1"></div></div>
+      <div class="strip strip--reverse"><div class="strip-track" id="strip-2"></div></div>
       <!-- GIFs 2 y 3 -->
       <div class="gif-pair">
         <figure class="gif-frame slide-in from-left" style="--rot:-2deg">
@@ -356,6 +350,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js?v=3"></script>
+  <script src="js/momentos.js?v=3"></script>
   <script src="js/main.js?v=3"></script>
 </body>
 </html>

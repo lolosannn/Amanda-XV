@@ -740,3 +740,23 @@ svg .fill-solid { fill: var(--gold); stroke: none; }
 
 .detail-card, .dress-card { border-color: #f0d9d4; }
 .toast { background: var(--night); }
+
+/* ============ MOMENTOS EN DOS FILAS (v6) ============ */
+.strip { margin: 0 0 14px; }
+.strip + .strip { margin-bottom: 3.5rem; }
+.strip-track { gap: 12px; }
+.strip--reverse .strip-track { animation-direction: reverse; }
+.strip-track .photo, .strip-track .ph,
+.strip-track > :nth-child(even) {
+  width: auto;
+  height: clamp(190px, 52vw, 300px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 14px;
+  transform: none;
+  box-shadow: 0 6px 18px rgba(110, 60, 70, 0.12);
+}
+
+/* "Mis quince años" grande, como "¡Te espero!" */
+.big-script { font-size: clamp(3.8rem, 17vw, 6rem); line-height: 1.15; margin: 0.4rem 0 1.4rem; }

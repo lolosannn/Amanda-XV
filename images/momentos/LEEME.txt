@@ -1,0 +1,3 @@
+Subí acá todas las fotos para la sección "Momentos" (cualquier nombre,
+JPG/PNG). Después se corre tools/actualizar_momentos.py, que las recorta
+todas al mismo tamaño y actualiza la lista de la página.

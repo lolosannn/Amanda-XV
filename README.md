@@ -17,7 +17,7 @@ un recuadro indicando qué archivo va ahí):
 | `portada.jpg` | Foto grande del inicio (vertical, cara centrada arriba). Al scrollear se encuadra y se dibuja "Mis XV". |
 | `gif-1.gif` | Arco debajo de la frase de bienvenida |
 | `foto-1.jpg` a `foto-3.jpg` | Polaroids que entran volando desde los costados |
-| `foto-4.jpg` a `foto-9.jpg` | Tira de fotos que corre sola ("Momentos") |
+| `momentos/` (cualquier nombre) | Dos filas de fotos que se deslizan ("Momentos"). Después de subir, correr `python3 tools/actualizar_momentos.py`: recorta todas igual y actualiza `js/momentos.js`. |
 | `gif-2.gif`, `gif-3.gif` | Dos marcos verticales debajo de la tira |
 | `foto-10.jpg` a `foto-12.jpg` | Fondo que va cambiando en "¿Me acompañás?" |
 | `foto-13.jpg` | Foto redonda del cierre |

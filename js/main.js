@@ -206,13 +206,29 @@
   }
 
   function setupStrip() {
-    // Duplica las fotos de la tira para que el loop no tenga cortes.
-    const track = document.getElementById("strip-track");
-    Array.from(track.children).forEach(function (el) {
-      const clone = el.cloneNode(true);
-      clone.alt = "";
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
+    // Reparte las fotos de MOMENTOS en dos filas y las duplica para que
+    // el loop no tenga cortes.
+    const list = (typeof MOMENTOS !== "undefined" && MOMENTOS) || [];
+    const rows = [document.getElementById("strip-1"), document.getElementById("strip-2")];
+    const groups = [[], []];
+    list.forEach(function (src, i) { groups[list.length < 6 ? 0 : i % 2].push(src); });
+    if (!groups[1].length) groups[1] = groups[0].slice().reverse();
+    rows.forEach(function (track, r) {
+      let items = groups[r];
+      if (!items.length) return;
+      while (items.length < 6) items = items.concat(groups[r]);
+      [false, true].forEach(function (copy) {
+        items.forEach(function (src, i) {
+          const img = document.createElement("img");
+          img.className = "photo";
+          img.dataset.src = src;
+          img.dataset.label = "Momento " + (i + 1);
+          img.alt = "";
+          if (copy) img.setAttribute("aria-hidden", "true");
+          track.appendChild(img);
+        });
+      });
+      track.style.animationDuration = items.length * 4.5 + "s";
     });
   }
 
