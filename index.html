@@ -14,6 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Ballet&family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <link rel="preload" as="image" href="images/portada.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
@@ -100,7 +101,7 @@
       </div>
 
       <div class="intro-photo" id="intro-photo">
-        <img class="photo" data-src="images/portada.jpg" data-label="Foto de portada" alt="Amanda" />
+        <img class="photo" fetchpriority="high" data-src="images/portada.jpg" data-label="Foto de portada" alt="Amanda" />
       </div>
 
       <div class="intro-caption" id="intro-caption">
@@ -128,7 +129,8 @@
           y quiero que seas parte de uno de ellos.
         </p>
         <div class="arch reveal">
-          <img class="photo" data-src="images/gif-1.gif" data-label="GIF 1" alt="" />
+          <!-- "GIF" 1 como video MP4 en bucle: se ve igual que un GIF y pesa 8 veces menos. -->
+          <video class="photo" src="images/gif-1.mp4" poster="images/gif-1-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Amanda de bebé, de nena y de grande"></video>
           <svg class="arch-flowers" aria-hidden="true"><use href="#divider" /></svg>
         </div>
         <p class="lead reveal">Te invito a celebrar conmigo una noche muy especial:</p>
@@ -215,6 +217,7 @@
            de js/momentos.js (carpeta images/momentos/). -->
       <div class="strip"><div class="strip-track" id="strip-1"></div></div>
       <div class="strip strip--reverse"><div class="strip-track" id="strip-2"></div></div>
+      <div class="strip"><div class="strip-track" id="strip-3"></div></div>
       <!-- GIFs 2 y 3 -->
       <div class="gif-pair">
         <figure class="gif-frame slide-in from-left" style="--rot:-2deg">

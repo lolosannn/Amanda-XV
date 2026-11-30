@@ -766,3 +766,12 @@ svg .fill-solid { fill: var(--gold); stroke: none; }
 
 /* Momentos: misma altura para todas, el ancho sigue la forma de la foto. */
 .strip-track img.photo { aspect-ratio: auto; width: auto; }
+
+/* Momentos en tres filas, más bajas */
+.strip { margin-bottom: 10px; }
+.strip + .strip { margin-bottom: 10px; }
+.strip:last-of-type { margin-bottom: 3rem; }
+.strip-track { gap: 10px; }
+.strip-track .photo, .strip-track .ph,
+.strip-track > :nth-child(even) { height: clamp(140px, 36vw, 230px); border-radius: 12px; }
+.strip-section { padding-bottom: 3rem; }

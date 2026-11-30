@@ -15,7 +15,7 @@ un recuadro indicando qué archivo va ahí):
 | Archivo | Dónde aparece |
 |---|---|
 | `portada.jpg` | Foto grande del inicio (vertical, cara centrada arriba). Al scrollear se encuadra y se dibuja "Mis XV". |
-| `gif-1.gif` | Arco debajo de la frase de bienvenida |
+| `gif-1.mp4` (+ `gif-1-poster.jpg`) | Arco debajo de la frase de bienvenida. Es el GIF convertido a video en bucle (pesa mucho menos). |
 | `foto-1.jpg` a `foto-3.jpg` | Polaroids que entran volando desde los costados |
 | `momentos/` (cualquier nombre) | Dos filas de fotos que se deslizan ("Momentos"). Después de subir, correr `python3 tools/actualizar_momentos.py`: recorta todas igual y actualiza `js/momentos.js`. |
 | `gif-2.gif`, `gif-3.gif` | Dos marcos verticales debajo de la tira |

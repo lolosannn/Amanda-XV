@@ -23,9 +23,19 @@
         ph.innerHTML = "<strong></strong><span></span>";
         ph.firstChild.textContent = img.dataset.label || "Foto";
         ph.lastChild.textContent = img.dataset.src;
+        // Los marcos de GIF 2 y 3 se ocultan mientras no haya archivo
+        // (si no, dejan un hueco vacío en la página).
+        const gifFrame = img.closest(".gif-frame");
+        if (gifFrame) {
+          const pair = gifFrame.parentNode;
+          gifFrame.remove();
+          if (!pair.querySelector(".gif-frame")) pair.hidden = true;
+          return;
+        }
         img.replaceWith(ph);
       }, { once: true });
       if (!img.closest(".intro")) img.loading = "lazy";
+      img.decoding = "async";
       img.src = img.dataset.src;
     });
   }
@@ -206,17 +216,18 @@
   }
 
   function setupStrip() {
-    // Reparte las fotos de MOMENTOS en dos filas y las duplica para que
+    // Reparte las fotos de MOMENTOS en tres filas y las duplica para que
     // el loop no tenga cortes.
     const list = (typeof MOMENTOS !== "undefined" && MOMENTOS) || [];
-    const rows = [document.getElementById("strip-1"), document.getElementById("strip-2")];
-    const groups = [[], []];
-    list.forEach(function (src, i) { groups[list.length < 6 ? 0 : i % 2].push(src); });
+    const rows = [1, 2, 3].map(function (n) { return document.getElementById("strip-" + n); });
+    const groups = [[], [], []];
+    list.forEach(function (src, i) { groups[list.length < 9 ? 0 : i % 3].push(src); });
     if (!groups[1].length) groups[1] = groups[0].slice().reverse();
+    if (!groups[2].length) groups[2] = groups[0].slice(1).concat(groups[0].slice(0, 1));
     rows.forEach(function (track, r) {
       let items = groups[r];
       if (!items.length) return;
-      while (items.length < 6) items = items.concat(groups[r]);
+      while (items.length < 5) items = items.concat(groups[r]);
       [false, true].forEach(function (copy) {
         items.forEach(function (src, i) {
           const img = document.createElement("img");
