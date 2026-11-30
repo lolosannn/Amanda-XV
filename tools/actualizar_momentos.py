@@ -1,7 +1,8 @@
 """Prepara las fotos de images/momentos/ y regenera js/momentos.js.
 
-- Recorta cada foto a 3:4 (vertical) para que todas queden del mismo
-  tamaño en las tiras, sacando antes las franjas negras de WhatsApp.
+- Saca las franjas negras de WhatsApp y lleva cada foto a uno de tres
+  formatos (vertical 3:4, horizontal 4:3 o cuadrada), todas con la misma
+  altura, para que en las tiras queden parejas sin cortar a nadie.
 - La achica a 900 px de alto y la guarda como JPG liviano.
 - Escribe la lista en js/momentos.js (en orden alfabético).
 
@@ -14,7 +15,7 @@ from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "images", "momentos")
 EXTS = (".jpg", ".jpeg", ".png", ".webp", ".heic")
-W, H = 675, 900
+H = 900
 
 
 def trim_bars(im):
@@ -41,7 +42,9 @@ for name in sorted(os.listdir(DIR)):
         continue
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     im = trim_bars(im)
-    im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.35))
+    r = im.width / im.height
+    w = int(H * 4 / 3) if r > 1.15 else (int(H * 3 / 4) if r < 0.87 else H)
+    im = ImageOps.fit(im, (w, H), Image.LANCZOS, centering=(0.5, 0.4))
     out = os.path.join(DIR, base + ".jpg")
     im.save(out, quality=84, optimize=True)
     if out != path:
