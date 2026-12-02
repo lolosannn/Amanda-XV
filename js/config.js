@@ -6,6 +6,7 @@ const EVENT_CONFIG = {
 
   // Texto que se muestra (podés escribirlo como quieras).
   marqueeText: "16 ✦ 01 ✦ 2027 ✦\u00a0", // texto que corre detrás de la foto
+  closingDate: "16 ✦ 01 ✦ 2027", // fecha del cierre
   dateText: "Sábado 16 de enero de 2027",
   timeText: "20:30 hs",
   venueName: "Casa Mavi",

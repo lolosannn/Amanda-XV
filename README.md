@@ -19,7 +19,6 @@ un recuadro indicando qué archivo va ahí):
 | `foto-1.jpg` a `foto-3.jpg` | Polaroids que entran volando desde los costados |
 | `momentos/` (cualquier nombre) | Dos filas de fotos que se deslizan ("Momentos"). Después de subir, correr `python3 tools/actualizar_momentos.py`: recorta todas igual y actualiza `js/momentos.js`. |
 | `gif-2.gif`, `gif-3.gif` | Dos marcos verticales debajo de la tira |
-| `foto-13.jpg` | Foto redonda del cierre |
 
 Tip: los GIFs conviene que pesen menos de 3–4 MB cada uno para que carguen rápido en el celular.
 

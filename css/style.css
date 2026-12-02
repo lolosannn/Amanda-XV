@@ -814,3 +814,50 @@ svg .fill-solid { fill: var(--gold); stroke: none; }
 .dress-hanger .leafy .fill-solid { fill: var(--gold); }
 .dress-hanger .spark-g { stroke: none; }
 .dress-hanger .spark-g .fill-solid { fill: var(--gold); }
+
+/* ============ CIERRE CON MONOGRAMA (v8) ============ */
+.monogram { position: relative; width: min(74vw, 300px); aspect-ratio: 1; margin: 0 auto 1.5rem; }
+.monogram-wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.monogram-wreath .thin { stroke-width: 0.8; opacity: 0.5; }
+.monogram-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.monogram-letter {
+  font-family: var(--script);
+  font-size: clamp(4.8rem, 24vw, 7.6rem);
+  line-height: 1;
+  color: var(--accent);
+  margin-top: -0.05em;
+  padding-right: 0.18em;
+}
+.monogram-xv {
+  font-family: var(--sans);
+  font-size: 1rem;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  color: var(--gold);
+  margin-top: -0.6rem;
+}
+.closing-date {
+  font-family: var(--sans);
+  letter-spacing: 0.25em;
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin: 0.4rem 0 0;
+}
