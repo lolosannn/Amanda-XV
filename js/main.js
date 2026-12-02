@@ -215,39 +215,61 @@
     update();
   }
 
+  function momentos() {
+    // Acepta la lista nueva ({src, w, h}) y la vieja (solo rutas).
+    const list = (typeof MOMENTOS !== "undefined" && MOMENTOS) || [];
+    return list.map(function (m) { return typeof m === "string" ? { src: m } : m; });
+  }
+
   function setupStrip() {
     // Reparte las fotos de MOMENTOS en tres filas y las duplica para que
-    // el loop no tenga cortes.
-    const list = (typeof MOMENTOS !== "undefined" && MOMENTOS) || [];
+    // el loop no tenga cortes. Cada foto ya ocupa su lugar antes de cargar
+    // (ancho según su forma) y se cargan todas juntas, sin "lazy", cuando la
+    // sección se acerca: con lazy, el navegador a veces no cargaba las que
+    // estaban corridas fuera de la pantalla y quedaban filas vacías.
+    const list = momentos();
+    const section = document.querySelector(".strip-section");
     const rows = [1, 2, 3].map(function (n) { return document.getElementById("strip-" + n); });
     const groups = [[], [], []];
-    list.forEach(function (src, i) { groups[list.length < 9 ? 0 : i % 3].push(src); });
+    list.forEach(function (m, i) { groups[list.length < 9 ? 0 : i % 3].push(m); });
     if (!groups[1].length) groups[1] = groups[0].slice().reverse();
     if (!groups[2].length) groups[2] = groups[0].slice(1).concat(groups[0].slice(0, 1));
+    const imgs = [];
     rows.forEach(function (track, r) {
       let items = groups[r];
-      if (!items.length) return;
+      if (!track || !items.length) return;
       while (items.length < 5) items = items.concat(groups[r]);
       [false, true].forEach(function (copy) {
-        items.forEach(function (src, i) {
+        items.forEach(function (m) {
           const img = document.createElement("img");
-          img.className = "photo";
-          img.dataset.src = src;
-          img.dataset.label = "Momento " + (i + 1);
+          img.className = "photo strip-img";
           img.alt = "";
+          img.decoding = "async";
+          if (m.w && m.h) img.style.aspectRatio = m.w + " / " + m.h;
           if (copy) img.setAttribute("aria-hidden", "true");
+          img.dataset.full = m.src;
+          img.addEventListener("error", function () { img.remove(); }, { once: true });
           track.appendChild(img);
+          imgs.push(img);
         });
       });
       track.style.animationDuration = items.length * 4.5 + "s";
     });
+    const load = function () { imgs.forEach(function (img) { if (!img.src) img.src = img.dataset.full; }); };
+    if (!section || !("IntersectionObserver" in window)) return load();
+    const io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: "1500px 0px" });
+    io.observe(section);
+    // Igual se precargan cuando la página terminó de cargar lo principal.
+    window.addEventListener("load", function () { setTimeout(load, 1500); });
   }
 
   // Fondo de "¿Me acompañás?": fotos al azar de la sección Momentos
   // (cambian cada vez que se abre la invitación).
   function setupRsvpPhotos() {
     const box = document.getElementById("slideshow");
-    const list = ((typeof MOMENTOS !== "undefined" && MOMENTOS) || []).slice();
+    const list = momentos().map(function (m) { return m.src; });
     for (let i = list.length - 1; i > 0; i--) {
       const k = Math.floor(Math.random() * (i + 1));
       const t = list[i]; list[i] = list[k]; list[k] = t;

@@ -40,18 +40,23 @@ for name in sorted(os.listdir(DIR)):
     base, ext = os.path.splitext(name)
     if ext.lower() not in EXTS:
         continue
-    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    im = trim_bars(im)
-    r = im.width / im.height
-    w = int(H * 4 / 3) if r > 1.15 else (int(H * 3 / 4) if r < 0.87 else H)
-    im = ImageOps.fit(im, (w, H), Image.LANCZOS, centering=(0.5, 0.4))
     out = os.path.join(DIR, base + ".jpg")
-    im.save(out, quality=80, optimize=True)
-    if out != path:
-        os.remove(path)
-    files.append("images/momentos/" + base + ".jpg")
+    im = Image.open(path)
+    # Las que ya están procesadas no se vuelven a comprimir.
+    ready = path == out and im.height == H and im.width in (int(H * 4 / 3), int(H * 3 / 4), H)
+    if not ready:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im = trim_bars(im)
+        r = im.width / im.height
+        w = int(H * 4 / 3) if r > 1.15 else (int(H * 3 / 4) if r < 0.87 else H)
+        im = ImageOps.fit(im, (w, H), Image.LANCZOS, centering=(0.5, 0.4))
+        im.save(out, quality=80, optimize=True)
+        if out != path:
+            os.remove(path)
+    # Se guarda el tamaño para que la página reserve el lugar antes de que cargue.
+    files.append({"src": "images/momentos/" + base + ".jpg", "w": im.width, "h": im.height})
 
 with open(os.path.join(ROOT, "js", "momentos.js"), "w") as f:
     f.write("// Lista generada por tools/actualizar_momentos.py — no editar a mano.\n")
-    f.write("const MOMENTOS = " + json.dumps(files, indent=2, ensure_ascii=False) + ";\n")
+    f.write("const MOMENTOS = " + "[\n" + ",\n".join("  " + json.dumps(f) for f in files) + "\n]" + ";\n")
 print(len(files), "fotos")

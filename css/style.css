@@ -865,3 +865,12 @@ svg .fill-solid { fill: var(--gold); stroke: none; }
 /* Monograma dentro del corazón: un poco más arriba y más chico */
 .monogram-text { justify-content: center; padding-top: 6%; }
 .monogram-letter { font-size: clamp(3.8rem, 19vw, 6rem); }
+
+/* ============ MOMENTOS: carga estable (v9) ============ */
+/* Cada foto reserva su lugar (aspect-ratio en línea desde momentos.js)
+   y muestra un tono suave hasta que carga. */
+.strip-track img.strip-img {
+  width: auto;
+  background: linear-gradient(135deg, #f6e2dd, #fbefe9);
+}
+.strip-track { will-change: transform; backface-visibility: hidden; }
