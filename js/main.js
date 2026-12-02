@@ -243,6 +243,24 @@
     });
   }
 
+  // Fondo de "¿Me acompañás?": fotos al azar de la sección Momentos
+  // (cambian cada vez que se abre la invitación).
+  function setupRsvpPhotos() {
+    const box = document.getElementById("slideshow");
+    const list = ((typeof MOMENTOS !== "undefined" && MOMENTOS) || []).slice();
+    for (let i = list.length - 1; i > 0; i--) {
+      const k = Math.floor(Math.random() * (i + 1));
+      const t = list[i]; list[i] = list[k]; list[k] = t;
+    }
+    list.slice(0, 6).forEach(function (src) {
+      const img = document.createElement("img");
+      img.className = "photo";
+      img.dataset.src = src;
+      img.alt = "";
+      box.appendChild(img);
+    });
+  }
+
   function setupSlideshow() {
     const box = document.getElementById("slideshow");
     let i = 0;
@@ -284,6 +302,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     bindTexts();
     setupStrip();
+    setupRsvpPhotos();
     setupImages();
     setupLinks();
     setupDressArt();
