@@ -25,7 +25,7 @@ const EVENT_CONFIG = {
   ],
 
   // Confirmación de asistencia.
-  rsvpDeadline: "hasta el 15 de diciembre",
+  rsvpDeadline: "hasta el 20 de diciembre",
   rsvpFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeRq2z4cHcDBkstezGScOJozHpRNU727wwvcjwScIbtd38VJQ/viewform", // Google Forms de confirmación
 
   // Regalo (dejá alias vacío para ocultar la sección).
