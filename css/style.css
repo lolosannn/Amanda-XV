@@ -861,3 +861,7 @@ svg .fill-solid { fill: var(--gold); stroke: none; }
   color: var(--gold);
   margin: 0.4rem 0 0;
 }
+
+/* Monograma dentro del corazón: un poco más arriba y más chico */
+.monogram-text { justify-content: center; padding-top: 6%; }
+.monogram-letter { font-size: clamp(3.8rem, 19vw, 6rem); }
